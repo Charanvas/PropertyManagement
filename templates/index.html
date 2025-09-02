@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h1 class="display-3 fw-bold mb-4">Smart Property Matching for Modern Agents</h1>
+                <p class="lead mb-4">Connect buyers with sellers seamlessly. Our intelligent platform matches property requirements with available listings instantly.</p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-rocket me-2"></i>Get Started
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-5">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="hero-image">
+                    <div class="floating-card" data-aos="zoom-in" data-aos-delay="200">
+                        <i class="fas fa-home fa-3x mb-3"></i>
+                        <h4>Smart Matching</h4>
+                        <p>AI-powered property matching</p>
+                    </div>
+                    <div class="floating-card" data-aos="zoom-in" data-aos-delay="400">
+                        <i class="fas fa-handshake fa-3x mb-3"></i>
+                        <h4>Direct Connect</h4>
+                        <p>Connect buyers & sellers instantly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="features" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-4 fw-bold">Why Choose RealEstate Hub?</h2>
+            <p class="lead">Everything you need to manage your real estate inventory efficiently</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card h-100">
+                    <div class="icon-box">
+                        <i class="fas fa-search fa-3x"></i>
+                    </div>
+                    <h4>Smart Search</h4>
+                    <p>Advanced filters to find the perfect match for your clients' requirements</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card h-100">
+                    <div class="icon-box">
+                        <i class="fas fa-bell fa-3x"></i>
+                    </div>
+                    <h4>Instant Notifications</h4>
+                    <p>Get notified immediately when a matching property or buyer is found</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card h-100">
+                    <div class="icon-box">
+                        <i class="fas fa-chart-line fa-3x"></i>
+                    </div>
+                    <h4>Analytics Dashboard</h4>
+                    <p>Track your listings, requests, and successful matches in real-time</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="cta-section py-5">
+    <div class="container text-center">
+        <h2 class="display-4 fw-bold mb-4" data-aos="fade-up">Ready to Transform Your Real Estate Business?</h2>
+        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="100">Join hundreds of agents already using our platform</p>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg px-5" data-aos="fade-up" data-aos-delay="200">
+            <i class="fas fa-user-plus me-2"></i>Register Now
+        </a>
+    </div>
+</section>
+{% endblock %}

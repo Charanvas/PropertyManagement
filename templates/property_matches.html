@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-4 mb-4" data-aos="fade-right">
+                <i class="fas fa-search me-3"></i>Matches for Property
+            </h1>
+        </div>
+    </div>
+
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow-sm" data-aos="fade-up">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">{{ property.title }}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <p class="mb-2"><strong>Type:</strong> {{ property.property_type|title }}</p>
+                            <p class="mb-2"><strong>Listing:</strong> For {{ property.listing_type|title }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <p class="mb-2"><strong>Area:</strong> {{ property.area }}</p>
+                            <p class="mb-2"><strong>Price:</strong> ₹{{ "{:,.0f}".format(property.price) }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <p class="mb-2"><strong>Bedrooms:</strong> {{ property.bedrooms }} BHK</p>
+                            <p class="mb-2"><strong>Bathrooms:</strong> {{ property.bathrooms }}</p>
+                        </div>
+                        <div class="col-md-3">
+                            <p class="mb-2"><strong>Size:</strong> {{ property.square_feet or 'N/A' }} sq.ft</p>
+                            <p class="mb-2"><strong>Status:</strong> 
+                                <span class="badge bg-{{ 'success' if property.status == 'active' else 'secondary' }}">
+                                    {{ property.status|title }}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matching Buyers -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4" data-aos="fade-right">
+                <i class="fas fa-users me-2"></i>Matching Buyer Requests ({{ matches|length }})
+            </h2>
+            
+            {% if matches %}
+                <div class="row">
+                    {% for match in matches %}
+                    <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                        <div class="card h-100 shadow-sm match-card">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">{{ match.client_name }}</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <p class="mb-2"><strong>Budget:</strong></p>
+                                        <p class="text-primary">₹{{ "{:,.0f}".format(match.budget_min) }} - ₹{{ "{:,.0f}".format(match.budget_max) }}</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="mb-2"><strong>Requirements:</strong></p>
+                                        <p>{{ match.bedrooms_min }}+ BHK, {{ match.property_type|title }}</p>
+                                    </div>
+                                </div>
+                                
+                                <p class="mb-2"><strong>Preferred Area:</strong> {{ match.area_preference }}</p>
+                                
+                                {% if match.amenities_required %}
+                                <p class="mb-2"><strong>Required Amenities:</strong></p>
+                                <div class="mb-3">
+                                    {% for amenity in match.amenities_required.split(',') %}
+                                        <span class="badge bg-light text-dark me-1">{{ amenity.strip() }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Agent:</strong> {{ match.agent.name }}
+                                    </div>
+                                    <button class="btn btn-sm btn-success" onclick="showContactDetails('{{ match.agent.name }}', '{{ match.agent.phone }}', '{{ match.agent.email }}')">
+                                        <i class="fas fa-phone me-1"></i>Contact Agent
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info" data-aos="fade-up">
+                    <i class="fas fa-info-circle me-2"></i>No matching buyer requests found for this property.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="contactModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agent Contact Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Name:</strong> <span id="agentName"></span></p>
+                <p><strong>Phone:</strong> <span id="agentPhone"></span></p>
+                <p><strong>Email:</strong> <span id="agentEmail"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showContactDetails(name, phone, email) {
+    document.getElementById('agentName').textContent = name;
+    document.getElementById('agentPhone').textContent = phone;
+    document.getElementById('agentEmail').textContent = email;
+    new bootstrap.Modal(document.getElementById('contactModal')).show();
+}
+</script>
+{% endblock %}

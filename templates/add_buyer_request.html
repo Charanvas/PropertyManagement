@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0" data-aos="fade-up">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0"><i class="fas fa-user-plus me-2"></i>Add Buyer Request</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.client_name.label(class="form-label") }}
+                                {{ form.client_name(class="form-control", placeholder="Client's full name") }}
+                                {% if form.client_name.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.client_name.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.client_phone.label(class="form-label") }}
+                                {{ form.client_phone(class="form-control", placeholder="Client's phone number") }}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.property_type.label(class="form-label") }}
+                                {{ form.property_type(class="form-select") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.area_preference.label(class="form-label") }}
+                                {{ form.area_preference(class="form-control", placeholder="e.g., Banjara Hills, Jubilee Hills") }}
+                                {% if form.area_preference.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.area_preference.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.budget_min.label(class="form-label") }}
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                                                        {{ form.budget_min(class="form-control", placeholder="Minimum budget") }}
+                                </div>
+                                {% if form.budget_min.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.budget_min.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.budget_max.label(class="form-label") }}
+                                <div class="input-group">
+                                    <span class="input-group-text">₹</span>
+                                    {{ form.budget_max(class="form-control", placeholder="Maximum budget") }}
+                                </div>
+                                {% if form.budget_max.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.budget_max.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.bedrooms_min.label(class="form-label") }}
+                                {{ form.bedrooms_min(class="form-control", placeholder="Minimum bedrooms") }}
+                                {% if form.bedrooms_min.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.bedrooms_min.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.bathrooms_min.label(class="form-label") }}
+                                {{ form.bathrooms_min(class="form-control", placeholder="Minimum bathrooms") }}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.amenities_required.label(class="form-label") }}
+                            {{ form.amenities_required(class="form-control", rows="3", placeholder="e.g., Parking, Gym, Swimming Pool, Security") }}
+                            <small class="text-muted">Separate amenities with commas</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.additional_requirements.label(class="form-label") }}
+                            {{ form.additional_requirements(class="form-control", rows="4", placeholder="Any specific requirements or preferences...") }}
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('properties.dashboard') }}" class="btn btn-secondary">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                            {{ form.submit(class="btn btn-success") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
